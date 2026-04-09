@@ -1,0 +1,67 @@
+<p>apitest works!</p>
+
+<input type="submit" class="btn btn-info" (click)="OpenModal()" value="Add Emp"><br><br>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Salary</th>
+      <th scope="col">Manager</th>
+      <th scope="col">Action</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    @for(x of allemp;track x.eid)
+    {
+    <tr>
+      <th scope="row">{{x.eid}}</th>
+      <td>{{x.ename}}</td>
+      <td>{{x.esalary}}</td>
+      <td>{{x.mname}}</td>
+      <td>
+        <input type="button" class="btn btn-sm btn-danger" value="delete" (click)="DeleteEmp(x.eid)">
+      </td>
+    </tr>
+    }
+
+
+  </tbody>
+</table>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="empdet" (ngSubmit)="SaveEmp(empdet.value)">
+          {{empdet.value | json}} <br><br>
+          Name <input type="text" class="form-control" formControlName="ename"><br>
+          Salary<input type="text" class="form-control" formControlName="esalary"><br>
+          Manager <select class="form-control" formControlName="mid">
+                      @for(m of allmanagers;track m.mid)
+                      {
+                        <option [value]="m.mid">{{m.mname}}</option>
+                      }
+
+                  </select><br>
+          <input type="submit" value="Save" class="btn btn-success">
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+      </div>
+    </div>
+  </div>
+</div>

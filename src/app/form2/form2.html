@@ -1,0 +1,8 @@
+<p>form2 works!</p>
+
+<form [formGroup]="empdet" (ngSubmit)="SaveEmp(empdet.value)">
+  {{empdet.value | json}} <br><br>
+  Name <input type="text" class="form-control" formControlName="Name" [class.is-invalid]="Name.invalid && Name.touched"><br>
+  Contact<input type="text" class="form-control" formControlName="Contact"><br>
+  <input type="submit" class="btn btn-primary" [disabled]="empdet.invalid">
+</form>

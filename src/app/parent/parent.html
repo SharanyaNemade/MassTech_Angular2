@@ -1,0 +1,15 @@
+<p>parent works!</p>
+<div>
+    <input type="number" [(ngModel)]="obj.num1" placeholder="num1">
+    <input type="number" [(ngModel)]="obj.num2" placeholder="num2">
+    <input type="text" [(ngModel)]="name" placeholder="Name">
+</div>
+
+
+<app-child (color)="p = $event"></app-child>
+
+Selected colour : {{p}}
+
+<app-child (color)="p = $event" (num)="res=$event"></app-child>
+
+subtract : {{res}}

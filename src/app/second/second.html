@@ -1,0 +1,40 @@
+<p>second works!</p>
+
+
+<!-- <img [src]="myimg" alt=""> -->
+
+<h1 [style.color]="col">Single Style</h1>
+
+<h1 [style]="cols">Multiple Styles</h1>
+
+<h1 [class]="sclass">Single Class</h1>
+
+<h1 [class]="mclass">Multiple Class</h1>
+
+
+<input type="color" #col>
+<input type="submit" (click)="TestFun(col.value)">
+
+{{data}}
+
+<h1 [style.color]="data">Masstech Business</h1><br><br>
+
+
+<h1 [style.color]="tcol">2 Way Data Binding</h1>
+
+<input type="text" [(ngModel)]="tcol">
+
+Your Selected Color {{tcol}} <br><br>
+
+1st No <input type="number" [(ngModel)]="fno" (input)="calci()"><br>
+1st No <input type="number" [(ngModel)]="sno" (input)="calci()"><br>
+Choice <select (change)="calci()"  [(ngModel)]="op">
+          <option>+</option>
+          <option>-</option>
+          <option>*</option>
+          <option>/</option>
+      </select>
+Result : {{res}}
+
+
+

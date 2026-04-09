@@ -1,0 +1,14 @@
+<p>form1 works!</p>
+
+<form #empform="ngForm" (ngSubmit)="SaveEmp(empform.value)">
+  {{empform.value | json}}  <br><br>
+  Name <input type="text" name="Name" ngModel #Name="ngModel" class="form-control" [class.is-invalid]="Name.invalid && Name.touched" pattern="[a-zA-Z]+$" required>
+  <div [class.d-none]="Name.valid || Name.untouched">
+    <span class="text-danger" *ngIf="Name.errors?.['required']">Field is Required</span>
+    <span class="text-danger" *ngIf="Name.errors?.['pattern']">only characters allowed</span>
+  </div>
+  <br>
+  Contact<input type="text" name="Contact" ngModel #Contact="ngModel" class="form-control"><br>
+  Salary<input type="text" name="Salary" ngModel #Salary="ngModel" class="form-control"><br>
+  <input type="submit" value="Save" class="btn btn-primary">
+</form>

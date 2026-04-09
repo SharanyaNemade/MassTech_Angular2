@@ -1,0 +1,57 @@
+<p>third works!</p>
+
+<h1 *ngIf="block">If Block</h1>
+
+<input type="text" [(ngModel)]="no">
+
+@if(no%2==0)
+{
+  <h1>Even Number</h1>
+}
+@else {
+  <h1>Odd No</h1>
+}
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Salary</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let x of arrobj">
+      <th scope="row">{{x.id}}</th>
+      <td>{{x.name}}</td>
+      <td>{{x.salary}}</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">ID</th>
+      <th scope="col">Name</th>
+      <th scope="col">Salary</th>
+
+    </tr>
+  </thead>
+  <tbody>
+    @for(x of arrobj;track x.id)
+    {
+      <tr>
+        <th scope="row">{{x.id}}</th>
+        <td>{{x.name}}</td>
+        <td>{{x.salary}}</td>
+
+      </tr>
+    }@empty {
+      <td>No Data Found</td>
+    }
+  </tbody>
+</table>
